@@ -5,11 +5,6 @@ import subprocess
 def cowsay_cmd(msg, *, e=None, f=None, n=False, extra_args=None):
     cmd = ["cowsay"]
 
-    if not msg:
-        cmd.append("Let me say something...")
-    else:
-        cmd.append(msg)
-
     if e is not None:
         cmd += ["-e", e]
 
@@ -22,7 +17,23 @@ def cowsay_cmd(msg, *, e=None, f=None, n=False, extra_args=None):
     if extra_args:
         cmd += extra_args
 
+    cmd.append(msg if msg is not None else "Let me say something...")
+
     return cmd
+
+
+def print_horizontal(res1: str, res2: str, *, sep: str = ""):
+    l_lines = res1.splitlines()
+    r_lines = res2.splitlines()
+
+    h = max(len(l_lines), len(r_lines))
+    l_lines = [""] * (h - len(l_lines)) + l_lines
+    r_lines = [""] * (h - len(r_lines)) + r_lines
+
+    max_l_len = max((len(line) for line in l_lines), default=0)
+
+    for l_line, r_line in zip(l_lines, r_lines):
+        print(f"{l_line:<{max_l_len}}{sep}{r_line}")
 
 
 def main():
@@ -48,7 +59,7 @@ def main():
         n=args.n,
         extra_args=rest,
     )
-    subprocess.run(cmd1, check=True)
+    res1 = subprocess.run(cmd1, check=True, capture_output=True, text=True).stdout
 
     cmd2 = cowsay_cmd(
         msg=args.msg2,
@@ -57,7 +68,9 @@ def main():
         n=args.N,
         extra_args=rest,
     )
-    subprocess.run(cmd2, check=True)
+    res2 = subprocess.run(cmd2, check=True, capture_output=True, text=True).stdout
+
+    print_horizontal(res1, res2)
 
 
 if __name__ == "__main__":

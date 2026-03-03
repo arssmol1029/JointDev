@@ -19,3 +19,19 @@ def bullscows(guess: str, secret: str) -> tuple[int, int]:
     )
 
     return (bulls_count, cows_count)
+
+
+def ask(prompt: str, valid: list[str] | None = None) -> str:
+    word = input(prompt)
+
+    if valid is None:
+        return word
+
+    while word not in valid:
+        word = input(prompt)
+
+    return word
+
+
+def inform(format_string: str, bulls: int, cows: int) -> None:
+    print(format_string.format(bulls, cows))

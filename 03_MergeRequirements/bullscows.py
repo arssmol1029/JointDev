@@ -28,7 +28,8 @@ def bullscows(guess: str, secret: str) -> tuple[int, int]:
 
 
 def ask(prompt: str, valid: list[str] | None = None) -> str:
-    word = input(prompt)
+    print(cowsay.cowsay(prompt))
+    word = input()
 
     if valid is None:
         return word
